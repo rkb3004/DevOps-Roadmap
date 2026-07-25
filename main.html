@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AWS and Cloud Engineer Roadmap 2026 - a shareable static learning guide for AWS beginners and cloud engineers.">
+    <title>AWS and Cloud Engineer Roadmap 2026</title>
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg-2: #0b1b33;
+            --card: rgba(10, 19, 35, 0.78);
+            --card-strong: rgba(13, 26, 47, 0.94);
+            --text: #eaf0ff;
+            --muted: #a9b8d6;
+            --accent: #ff9900;
+            --accent-2: #5dd6c0;
+            --line: rgba(255, 255, 255, 0.1);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 153, 0, 0.18), transparent 28%),
+                radial-gradient(circle at top right, rgba(93, 214, 192, 0.14), transparent 30%),
+                linear-gradient(180deg, var(--bg), var(--bg-2));
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .hero {
+            padding: 56px 0 28px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.2), rgba(93, 214, 192, 0.18));
+            border: 1px solid var(--line);
+            color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .hero-panel,
+        .content-card,
+        .project-card,
+        .quote-card {
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-panel {
+            border-radius: 28px;
+            padding: 34px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 153, 0, 0.12);
+            border: 1px solid rgba(255, 153, 0, 0.22);
+            color: #ffd08a;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 5vw, 4.8rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-copy {
+            margin: 18px 0 0;
+            max-width: 66ch;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 18px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            font-weight: 700;
+        }
+
+        .button.primary {
+            background: linear-gradient(135deg, #ffb347, #ff9900);
+            color: #111827;
+        }
+
+        .button.secondary {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+        }
+
+        .section {
+            padding: 18px 0 10px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+            letter-spacing: -0.03em;
+        }
+
+        .section-head p {
+            margin: 0;
+            max-width: 62ch;
+            color: var(--muted);
+        }
+
+        .cards {
+            display: grid;
+            gap: 18px;
+        }
+
+        .roadmap-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .content-card {
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .phase {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            color: #ffd18a;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+        }
+
+        .card-title {
+            margin: 0 0 12px;
+            font-size: 1.4rem;
+        }
+
+        .summary {
+            margin: 0 0 18px;
+            color: var(--text);
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .mini-box {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+        }
+
+        .mini-box h3,
+        .project-card h3 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+        }
+
+        .mini-box ul,
+        .project-card ul,
+        .quote-card ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .mini-box li + li,
+        .project-card li + li,
+        .quote-card li + li {
+            margin-top: 6px;
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .project-card {
+            border-radius: 24px;
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+        }
+
+        .quote-card {
+            border-radius: 28px;
+            padding: 24px;
+        }
+
+        .quote-card p {
+            margin-top: 0;
+            color: var(--text);
+        }
+
+        @media (max-width: 920px) {
+            .hero-grid,
+            .roadmap-grid,
+            .project-grid,
+            .mini-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head,
+            .topbar {
+                align-items: start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .shell {
+                width: min(100% - 20px, 1180px);
+            }
+
+            .hero {
+                padding-top: 20px;
+            }
+
+            .hero-panel,
+            .content-card,
+            .project-card,
+            .quote-card {
+                border-radius: 20px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <section class="hero">
+            <div class="topbar">
+                <div class="brand">
+                    <div class="brand-mark">AWS</div>
+                    <span>Cloud Engineer Roadmap 2026</span>
+                </div>
+            </div>
+
+            <div class="hero-grid">
+                <article class="hero-panel">
+                    <div class="eyebrow">AWS and Cloud Engineer Roadmap 2026</div>
+                    <h1>Learn AWS step by step, then turn it into a real cloud engineering roadmap.</h1>
+                    <p class="hero-copy">
+                        This page packages your roadmap into a clean, shareable static website.
+                        It keeps the learning path practical: foundations, core AWS services, networking, security,
+                        DevOps, projects, and certification prep.
+                    </p>
+                    <div class="cta-row">
+                        <a class="button primary" href="#roadmap">Explore roadmap</a>
+                        <a class="button secondary" href="#projects">See project ideas</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="roadmap">
+            <div class="section-head">
+                <div>
+                    <h2>Roadmap</h2>
+                    <p>Each phase focuses on what actually matters when you start building and operating on AWS.</p>
+                </div>
+            </div>
+
+            <div class="cards roadmap-grid">
+                <article class="content-card">
+                    <div class="phase">Phase 1</div>
+                    <h3 class="card-title">Foundations</h3>
+                    <p class="summary">Start with cloud concepts, then build comfort with networking, Linux, and your first AWS account.</p>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Topics</h3>
+                            <ul>
+                                <li>IaaS, PaaS, SaaS</li>
+                                <li>Deployment models</li>
+                                <li>Cloud economics</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Resources</h3>
+                            <ul>
+                                <li>AWS Cloud Practitioner Essentials</li>
+                                <li>Linux Journey</li>
+                                <li>AWS CLI User Guide</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Phase 2</div>
+                    <h3 class="card-title">Core AWS Services</h3>
+                    <p class="summary">Focus on compute, storage, and databases so service names stop feeling abstract.</p>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Topics</h3>
+                            <ul>
+                                <li>EC2, Auto Scaling, ELB, Lambda</li>
+                                <li>S3, EBS, EFS</li>
+                                <li>RDS and DynamoDB</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Resources</h3>
+                            <ul>
+                                <li>Amazon EC2 User Guide</li>
+                                <li>Amazon S3 User Guide</li>
+                                <li>Amazon RDS / DynamoDB guides</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Phase 3</div>
+                    <h3 class="card-title">Networking, Security, DevOps</h3>
+                    <p class="summary">This is where production thinking starts: VPCs, IAM, least privilege, IaC, CI/CD, containers, and the SDLC workflow.</p>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Topics</h3>
+                            <ul>
+                                <li>VPCs, subnets, route tables</li>
+                                <li>IAM, Security Groups, KMS</li>
+                                <li>Git, GitHub/GitLab, Docker, Jenkins, CI/CD, SDLC</li>
+                                <li>Terraform, ECS/EKS, CodePipeline</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Resources</h3>
+                            <ul>
+                                <li>Amazon VPC User Guide</li>
+                                <li>AWS IAM User Guide</li>
+                                <li>Docker Documentation</li>
+                                <li>Jenkins Documentation</li>
+                                <li>Terraform Documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Phase 4</div>
+                    <h3 class="card-title">Advanced Topics</h3>
+                    <p class="summary">Learn how to observe systems, build serverless workflows, and optimize cost with the Well-Architected Framework.</p>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Topics</h3>
+                            <ul>
+                                <li>CloudWatch and CloudTrail</li>
+                                <li>API Gateway, Step Functions, EventBridge</li>
+                                <li>Cost Explorer and Budgets</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Resources</h3>
+                            <ul>
+                                <li>Amazon CloudWatch User Guide</li>
+                                <li>AWS Serverless Land</li>
+                                <li>AWS Well-Architected Framework</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="tools">
+            <div class="section-head">
+                <div>
+                    <h2>Essential DevOps Tools to Learn</h2>
+                    <p>These are the practical tools that connect code, build, deploy, and monitor in a real SDLC workflow.</p>
+                </div>
+            </div>
+
+            <div class="cards roadmap-grid">
+                <article class="content-card">
+                    <div class="phase">Core tools</div>
+                    <h3 class="card-title">Version control and automation</h3>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Must learn</h3>
+                            <ul>
+                                <li>Git and GitHub or GitLab</li>
+                                <li>Docker for containerization</li>
+                                <li>Jenkins for CI/CD pipelines</li>
+                                <li>CI/CD concepts and SDLC stages</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Why it matters</h3>
+                            <ul>
+                                <li>Moves code from commit to deployment safely</li>
+                                <li>Improves repeatability and collaboration</li>
+                                <li>Builds a foundation for release automation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Next tools</div>
+                    <h3 class="card-title">Recommended next additions</h3>
+                    <div class="mini-grid">
+                        <div class="mini-box">
+                            <h3>Expand with</h3>
+                            <ul>
+                                <li>Kubernetes and Amazon EKS</li>
+                                <li>Ansible or Terraform for IaC</li>
+                                <li>Prometheus, Grafana, or CloudWatch</li>
+                                <li>Security scanning tools like Trivy or SonarQube</li>
+                            </ul>
+                        </div>
+                        <div class="mini-box">
+                            <h3>Best practice</h3>
+                            <ul>
+                                <li>Learn one tool deeply before adding another</li>
+                                <li>Practice end-to-end deployment pipelines</li>
+                                <li>Connect build, test, security, and monitoring into one flow</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="section-head">
+                <div>
+                    <h2>Hands-On Projects</h2>
+                    <p>These are the best way to make the roadmap stick, because they force the services to work together.</p>
+                </div>
+            </div>
+
+            <div class="cards project-grid">
+                <article class="project-card">
+                    <h3>Static website on S3 + CloudFront</h3>
+                    <ul>
+                        <li>Teaches S3 hosting basics</li>
+                        <li>Adds CloudFront in front of the site</li>
+                        <li>Can be connected to Route 53 later</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3>Serverless API with API Gateway, Lambda, DynamoDB</h3>
+                    <ul>
+                        <li>Shows request flow between managed services</li>
+                        <li>Good for a simple CRUD app</li>
+                        <li>Builds confidence with event-driven thinking</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3>VPC with public and private subnets</h3>
+                    <ul>
+                        <li>Demonstrates routing, security, and isolation</li>
+                        <li>Put the web server and database in the right places</li>
+                        <li>Great for understanding real network behavior</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <h3>Terraform and CI/CD upgrade</h3>
+                    <ul>
+                        <li>Stops console-clicking from becoming the habit</li>
+                        <li>Turns one project into repeatable infrastructure</li>
+                        <li>Can be extended with alarms and pipeline automation</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="project-ideas">
+            <div class="section-head">
+                <div>
+                    <h2>Project Ideas</h2>
+                    <p>Use these as portfolio pieces, interview practice, or mini-production labs.</p>
+                </div>
+            </div>
+
+            <div class="cards roadmap-grid">
+                <article class="content-card">
+                    <div class="phase">Beginner Projects</div>
+                    <div class="mini-box">
+                        <ul>
+                            <li>Static Website Hosting</li>
+                            <li>Personal Portfolio Website</li>
+                            <li>Cloud File Storage System</li>
+                            <li>Personal Blog on EC2</li>
+                            <li>Static Website on Amazon S3</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Intermediate Projects</div>
+                    <div class="mini-box">
+                        <ul>
+                            <li>3-Tier Web Application</li>
+                            <li>Multi-Region Web Deployment</li>
+                            <li>Disaster Recovery (DR) Architecture</li>
+                            <li>Multi-Cloud Deployment (AWS + Azure/GCP)</li>
+                            <li>Load Balancer with Auto Scaling</li>
+                            <li>Secure Network Architecture using VPC</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Advanced Projects</div>
+                    <div class="mini-box">
+                        <ul>
+                            <li>Serverless Application (Lambda + API Gateway + DynamoDB)</li>
+                            <li>CI/CD Pipeline using Jenkins or GitHub Actions</li>
+                            <li>Dockerized Application Deployment</li>
+                            <li>Kubernetes on Amazon EKS</li>
+                            <li>Monitoring &amp; Logging using CloudWatch</li>
+                            <li>Infrastructure as Code using Terraform</li>
+                            <li>AI Applications using Amazon Bedrock</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="phase">Industry Use Cases</div>
+                    <div class="mini-box">
+                        <ul>
+                            <li>E-Commerce Platform</li>
+                            <li>Banking Application</li>
+                            <li>Video Streaming Platform</li>
+                            <li>Chat Application</li>
+                            <li>IoT Monitoring System</li>
+                            <li>AI Chatbot</li>
+                            <li>Data Analytics Platform</li>
+                            <li>Enterprise Cloud Migration</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="certification">
+            <div class="section-head">
+                <div>
+                    <h2>Certification Paths</h2>
+                    <p>Exams cost money, but the prep material is mostly free and still useful even if you never book the test.</p>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <p>Entry level: AWS Certified Cloud Practitioner</p>
+                <ul>
+                    <li>Associate: Solutions Architect, SysOps Administrator, Developer</li>
+                    <li>Professional: Solutions Architect Professional, DevOps Engineer Professional</li>
+                    <li>Free prep: AWS Skill Builder, exam guides, sample questions, YouTube courses</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="wrap-up">
+            <div class="section-head">
+                <div>
+                    <h2>What to remember</h2>
+                    <p>The roadmap works best when you pair reading with actual AWS hands-on time.</p>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <p>
+                    Networking and security are not optional side topics. They explain a huge amount of the behavior
+                    you will run into later. Build small projects, make mistakes safely, then refine the same project
+                    with Terraform and monitoring.
+                </p>
+                <ul>
+                    <li>Hands-on practice beats passive reading</li>
+                    <li>CI/CD and SDLC are core DevOps practices, not optional extras</li>
+                    <li>One certification path is enough to start</li>
+                    <li>Free AWS learning resources are already enough to get moving</li>
+                </ul>
+                <p style="margin-bottom:0; margin-top:18px; font-size:1.1rem; color:#ffd18a; font-weight:700;">
+                    AWS is not about learning services; it's about designing scalable, secure, and reliable solutions.
+                </p>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
